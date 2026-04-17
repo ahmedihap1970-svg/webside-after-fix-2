@@ -1,0 +1,624 @@
+/* --- التنسيقات العامة والـ Navbar --- */
+body {
+    background-color: #0b0b1a; 
+    color: white;
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0; /* تم إزالة البادينج لأن عدنا Navbar ثابت */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh; 
+    padding-top: 100px; /* مسافة حتى المحتوى ميتغطى بالشريط العلوي */
+}
+
+.top-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: linear-gradient(180deg, rgba(11, 11, 26, 0.95), rgba(11, 11, 26, 0.8));
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.nav-left .search-bar {
+    background: rgba(255, 0, 255, 0.05);
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    color: white;
+    font-family: 'Share Tech Mono', monospace;
+    padding: 8px 15px;
+    border-radius: 4px;
+    outline: none;
+    width: 250px;
+    transition: 0.3s;
+}
+
+.nav-left .search-bar:focus {
+    border-color: #ff00ff;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+}
+
+.nav-center {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    color: #b3b3b3;
+    text-decoration: none;
+    font-family: 'Orbitron', monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: 0.3s;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #00ffff;
+    text-shadow: 0 0 10px rgba(0, 255, 255, 0.6);
+    border-bottom: 2px solid #00ffff;
+}
+
+/* --- نظام الصفحات (Pages System) --- */
+.page {
+    display: none; /* يخفي كل الصفحات بالأساس */
+    width: 100%;
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+.page.active {
+    display: block; /* يظهر الصفحة الفعالة فقط */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- التنسيقات الأصلية للموقع --- */
+.header-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px; 
+    width: 100%;
+    margin-bottom: 20px; 
+}
+
+.gallery-title {
+    color: #ff00ff; 
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff;
+    margin: 0; 
+    font-size: 2rem; 
+    letter-spacing: 3px; 
+    text-transform: uppercase; 
+    text-align: center;
+}
+
+.neon-icon {
+    width: 200px; 
+    height: 200px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px #ff00ff); 
+}
+
+.neon-hr {
+    border: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, #ff00ff, #00ffff, #ff00ff, transparent); 
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.7), 0 0 25px rgba(0, 255, 255, 0.5); 
+    width: 80%; 
+    margin: 0 auto 50px auto; 
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 240px));
+    justify-content: center;
+    gap: 50px; 
+    width: 90%; 
+    max-width: 1400px; 
+    margin: 0 auto;
+}
+
+.movie-card {
+    background-color: #16162b;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+    position: relative; 
+}
+
+.movie-card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.5);
+    border-color: #00ffff;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 400px; 
+    max-height: 60vh;
+    object-fit: cover;
+    display: block;
+    transition: filter 0.3s ease, transform 0.4s ease; 
+}
+
+.movie-card:hover img {
+    filter: brightness(0.6); 
+    transform: scale(1.05); 
+}
+
+.movie-info {
+    position: absolute; 
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 15px;
+    text-align: center;
+    background: linear-gradient(to top, rgba(11, 11, 26, 1) 10%, rgba(22, 22, 43, 0.8) 60%, transparent 100%);
+    transform: translateY(100%); 
+    transition: transform 0.4s ease; 
+}
+
+.movie-card:hover .movie-info {
+    transform: translateY(0);
+}
+
+.movie-info h3 {
+    margin: 0 0 8px 0;
+    color: #00ffff;
+    font-size: 1.3rem; 
+    font-weight: 600;
+}
+
+.movie-info p {
+    margin: 0;
+    color: #b3b3b3;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    font-weight: 300;
+}
+
+/* --- Hero Section --- */
+:root {
+  --hero-pink:      #ff2d78;
+  --hero-blue:      #00c3ff;
+  --hero-glow-pink: rgba(255, 45, 120, 0.4);
+}
+
+.hero-section {
+  position: relative;
+  width: 90%;
+  max-width: 1400px; 
+  height: 450px; 
+  background-image: url('img/background-image.gif'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 10px; 
+  overflow: hidden;
+  margin: 0 auto 70px auto; 
+  border: 1px solid rgba(255, 0, 255, 0.3); 
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.1);
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11, 11, 26, 0.9) 0%, rgba(11, 11, 26, 0.3) 50%, transparent 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 60px;
+  color: #f0e8ff;
+  text-align: left;
+}
+
+.hero-featured {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: var(--hero-blue);
+  text-shadow: 0 0 12px var(--hero-blue);
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+}
+
+.hero-featured::before {
+  content: ''; width: 30px; height: 2px; background: var(--hero-blue); box-shadow: 0 0 8px var(--hero-blue);
+}
+
+.hero-h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: 55px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  margin: 0 0 20px 0;
+  color: #fff;
+}
+
+.hp-text { color: var(--hero-pink); text-shadow: 0 0 30px var(--hero-glow-pink); }
+.hb-text { color: var(--hero-blue); text-shadow: 0 0 30px rgba(0, 195, 255, 0.4); }
+
+.hero-p {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px;
+  line-height: 1.7;
+  font-weight: 300;
+  color: #b3b3b3;
+  margin: 0;
+  max-width: 500px;
+}
+
+/* --- تنسيقات الصفحات الجديدة (Categories, Request, About) --- */
+.page-title {
+    font-family: 'Orbitron', monospace;
+    color: #ff00ff;
+    text-align: center;
+    font-size: 3rem;
+    text-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+    margin-bottom: 40px;
+    text-transform: uppercase;
+}
+
+/* Categories */
+.categories-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.cat-box {
+    background: rgba(0, 255, 255, 0.05);
+    border: 1px solid #00ffff;
+    color: #00ffff;
+    padding: 20px 40px;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+}
+
+.cat-box:hover {
+    background: #00ffff;
+    color: #0b0b1a;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+    transform: translateY(-3px);
+}
+
+/* Request */
+.request-container {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    background: #16162b;
+    padding: 50px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 0, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.request-text {
+    font-family: sans-serif;
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #b3b3b3;
+    margin-bottom: 30px;
+    direction: rtl; /* اتجاه النص العربي */
+}
+
+.request-input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #00ffff;
+    color: white;
+    font-size: 1rem;
+    border-radius: 5px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.request-input:focus {
+    border-color: #ff00ff;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+}
+
+.request-btn {
+    background: #ff00ff;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+.request-btn:hover {
+    background: white;
+    color: #ff00ff;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
+}
+
+/* About Us */
+.about-container {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-text {
+    font-size: 1.2rem;
+    color: #b3b3b3;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.social-btn {
+    display: inline-block;
+    padding: 15px 30px;
+    border: 1px solid #00ffff;
+    color: #00ffff;
+    text-decoration: none;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.1rem;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.social-btn:hover {
+    background: #00ffff;
+    color: #0b0b1a;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+/* ============================================== */
+/* التجاوب مع جميع الشاشات (Responsive Design)   */
+/* ============================================== */
+
+/* شاشات اللابتوب الصغيرة والآيباد العرضي */
+@media (max-width: 1024px) {
+    .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 220px)); gap: 30px; }
+    .hero-h1 { font-size: 45px; }
+    .nav-center { gap: 15px; }
+    .movie-card img { height: 330px; }
+}
+
+/* شاشات التابلت (الآيباد الطولي) */
+@media (max-width: 768px) {
+    body { padding-top: 130px; } /* نزيد المسافة لأن الشريط العلوي راح يكبر */
+    
+    .top-nav {
+        flex-direction: column;
+        height: auto;
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .nav-left .search-bar { width: 100%; max-width: 400px; }
+    
+    .header-container { flex-direction: column; }
+    .neon-icon { width: 120px; height: 120px; }
+    .gallery-title { font-size: 1.5rem; }
+    
+    .hero-section {
+        height: auto;
+        padding: 40px 0;
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .hero-section::before {
+        background: rgba(11, 11, 26, 0.7);
+    }
+
+    .hero-content { padding: 0 20px; display: flex; flex-direction: column; align-items: center; }
+    .hero-h1 { font-size: 35px; }
+    
+    .gallery-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 210px)); gap: 20px; }
+    .movie-card img { height: 280px; }
+}
+
+/* شاشات الموبايل الصغيرة */
+@media (max-width: 480px) {
+    .nav-center {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .nav-link { font-size: 12px; }
+    
+    .hero-h1 { font-size: 28px; }
+    .hero-p { font-size: 15px; }
+    
+    .gallery-grid { grid-template-columns: minmax(180px, 210px); width: 85%; }
+    .movie-card img { height: 240px; }
+    
+    .cat-box { width: 100%; text-align: center; padding: 15px; }
+    
+    .request-container { padding: 30px 20px; }
+}
+/* ============================================== */
+/* تنسيقات صفحة تفاصيل الفيلم (Movie Detail Page) */
+/* ============================================== */
+
+/* 1. خلفية سوداء للصفحة */
+.detail-page {
+    background-color: #000000;
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: 50px;
+}
+
+/* 2. الإعلان بعرض 100% */
+.trailer-wrapper {
+    width: 100%;
+    /* النسبة 16:9 للحفاظ على جودة وأبعاد الفيديو */
+    aspect-ratio: 16 / 9;
+    max-height: 75vh;
+    background-color: #111;
+    border-bottom: 2px solid #ff00ff;
+    box-shadow: 0 5px 30px rgba(255, 0, 255, 0.2);
+}
+
+.trailer-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* 3. حاوية محتوى الفيلم (بوستر + معلومات) */
+.detail-container {
+    display: flex;
+    flex-wrap: wrap; /* حتى تنزل المعلومات جوة البوستر بالموبايل */
+    gap: 40px;
+    padding: 50px 5%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* البوستر: قياسات دقيقة حسب طلبك 293*443 */
+.detail-poster {
+    width: 293px;
+    height: 443px;
+    object-fit: cover;
+    border: 2px solid rgba(0, 255, 255, 0.5);
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+/* 4. قسم المعلومات والممثلين على اليمين */
+.detail-info-box {
+    flex: 1; /* يأخذ باقي المساحة المتاحة */
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.detail-h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255, 0, 255, 0.5);
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.detail-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.2rem;
+    color: #ff00ff;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 0, 255, 0.3);
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.detail-p {
+    font-family: sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #cccccc;
+    margin-bottom: 30px;
+}
+
+/* 5. قسم التعليقات بالنهاية */
+.comments-section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 5%;
+    direction: rtl; /* اتجاه الكتابة عربي */
+}
+
+.comment-area {
+    width: 100%;
+    min-height: 120px;
+    background-color: #16162b;
+    border: 1px solid #00ffff;
+    color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: sans-serif;
+    resize: vertical;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+.comment-area:focus {
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+/* ترتيب الشاشات الصغيرة للموبايل */
+@media (max-width: 768px) {
+    .detail-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .detail-h1 {
+        font-size: 2rem;
+    }
+    
+    .detail-label {
+        display: block;
+        text-align: center;
+    }
+
+    /* قلّل حجم البوستر لتناسب الشاشات الصغيرة بدون كسر نسبة 293x443 */
+    .detail-poster {
+        width: 80vw;
+        height: auto;
+        aspect-ratio: 293 / 443;
+    }
+}

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style2.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <title>Movie Gallery</title>
+</head>
+<body>
+
+    <nav class="top-nav">
+        <div class="nav-left">
+            <input type="text" id="searchInput" class="search-bar" placeholder="Search movies..." onkeyup="searchMovies()">
+        </div>
+        <div class="nav-center">
+            <a href="#" class="nav-link active" data-page="home" onclick="goPage('home', this)">Home</a>
+            <a href="#" class="nav-link" data-page="categories" onclick="goPage('categories', this)">CATEGORIES</a>
+            <a href="#" class="nav-link" data-page="request" onclick="goPage('request', this)">REQUEST A FILM</a>
+            <a href="#" class="nav-link" data-page="about" onclick="goPage('about', this)">About Us</a>
+        </div>
+    </nav>
+
+    <div id="page-home" class="page active">
+        <section class="hero-section">
+          <div class="hero-content">
+            <div class="hero-featured">FEATURED TONIGHT</div>
+            <h1 class="hero-h1">Cinema<br><span class="hp-text">Reimagined</span><br><span class="hb-text">For The Future</span></h1>
+            <p class="hero-p">Step into a neon-drenched world where every frame tells a story. Explore films across every genre.</p>
+          </div>
+        </section>
+        
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="SCI FI PSYCHOLOGICAL THRILLER" onclick="openMovie(this)">
+                <img src="img/inception.jpg" alt="Inception">
+                <div class="movie-info">
+                    <h3>Inception</h3>
+                    <p>نهاية غامضة وحلم داخل حلم</p>
+                </div>
+            </div>
+            <div class="movie-card" data-category="ACTION THRILLER" onclick="openMovie(this)">
+                <img src="img/1917.jpg" alt="1917">
+                <div class="movie-info">
+                    <h3>1917</h3>
+                    <p>تصوير سينمائي مستمر وحرب طاحنة</p>
+                </div>
+            </div>
+            <div class="movie-card" data-category="ANIMATION" onclick="openMovie(this)">
+                <img src="img/howls.jpg" alt="Howl's Moving Castle">
+                <div class="movie-info">
+                    <h3>Howl's Moving Castle</h3>
+                    <p>سحر، خيال، وتحريك رهيب</p>
+                </div>
+            </div>
+            <div class="movie-card" data-category="PSYCHOLOGICAL THRILLER" onclick="openMovie(this)">
+                <img src="img/Shutter Island.jpg" alt="Shutter Island">
+                <div class="movie-info">
+                    <h3>Shutter Island</h3>
+                    <p>Which would be worse: To live as a monster, or to die as a good man?</p>
+                </div>
+            </div>
+        </div><br><br>
+        
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="PSYCHOLOGICAL DRAMA" onclick="openMovie(this)">
+                <img src="img/fight club.jpg" alt="">
+                <div class="movie-info">
+                    <h3>Fight Club</h3>
+                    <p>The first rule of Fight Club is: You do not talk about Fight Club</p>
+                </div>
+            </div>
+            <div class="movie-card" data-category="CRIME THRILLER" onclick="openMovie(this)">
+                <img src="img/se7en.jpg" alt="se7en">
+                <div class="movie-info">
+                    <h3>Se7en</h3>
+                    <p>The world is a fine place and worth fighting for.' I agree with the second part</p>
+                </div>
+            </div>
+            <div class="movie-card" data-category="ACTION" onclick="openMovie(this)">
+                <img src="img/fury.jpg" alt="">
+                <div class="movie-info">
+                    <h3>Fury</h3>
+                    <p>حرب دبابات طاحنة</p>
+                </div>
+            </div>
+            <div class="movie-card" data-category="DRAMA" onclick="openMovie(this)">
+                <img src="img/benjamin.jpg" alt="The curious case of benjamin">
+                <div class="movie-info">
+                    <h3>The Curious Case Of Benjamin</h3>
+                    <p>قصة رجل يولد عجوزاً ويصغر بالسن</p>
+                </div>
+            </div>
+        </div><br><br>
+
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="ACTION ACTION" onclick="openMovie(this)"><img src="img/Troya.jpg" alt=""><div class="movie-info"><h3>Troy</h3></div></div>
+            <div class="movie-card" data-category="ACTION DRAMA" onclick="openMovie(this)"><img src="img/gladiator.jpg" alt=""><div class="movie-info"><h3>gladiator</h3></div></div>
+            <div class="movie-card" data-category="ACTION THRILLER" onclick="openMovie(this)"><img src="img/The revenant.jpg" alt=""><div class="movie-info"><h3>The Revenant</h3></div></div>
+            <div class="movie-card" data-category="ACTION" onclick="openMovie(this)"><img src="img/300.jpg" alt=""><div class="movie-info"><h3>300</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="CRIME THRILLER" onclick="openMovie(this)"><img src="img/nightcrawler.jpg" alt=""><div class="movie-info"><h3>Nightcrawler</h3></div></div>
+            <div class="movie-card" data-category="CRIME THRILLER" onclick="openMovie(this)"><img src="img/Zodiac.jpg" alt=""><div class="movie-info"><h3>Zodiac</h3></div></div>
+            <div class="movie-card" data-category="CRIME ACTION" onclick="openMovie(this)"><img src="img/Training Day.jpg" alt=""><div class="movie-info"><h3>Training Day</h3></div></div>
+            <div class="movie-card" data-category="THRILLER CRIME" onclick="openMovie(this)"><img src="img/prisoners.jpg" alt=""><div class="movie-info"><h3>Prisoners</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="COMEDY CRIME" onclick="openMovie(this)"><img src="img/The wolf of wall street.jpg" alt=""><div class="movie-info"><h3>The wolf of wall street</h3></div></div>
+            <div class="movie-card" data-category="ACTION DRAMA" onclick="openMovie(this)"><img src="img/napoleon.jpg" alt=""><div class="movie-info"><h3>Napoleon</h3></div></div>
+            <div class="movie-card" data-category="DRAMA COMEDY" onclick="openMovie(this)"><img src="img/la la land.jpg" alt=""><div class="movie-info"><h3>la la land</h3></div></div>
+            <div class="movie-card" data-category="PSYCHOLOGICAL CRIME" onclick="openMovie(this)"><img src="img/joker.jpg" alt=""><div class="movie-info"><h3>joker</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="TV SERIES CRIME" onclick="openMovie(this)"><img src="img/breaking bad.jpg" alt=""><div class="movie-info"><h3>breaking bad</h3></div></div>
+            <div class="movie-card" data-category="SCI FI" onclick="openMovie(this)"><img src="img/intersteller.jpg" alt=""><div class="movie-info"><h3>Intersteller</h3></div></div>
+            <div class="movie-card" data-category="ACTION" onclick="openMovie(this)"><img src="img/one battle after another.jpg" alt=""><div class="movie-info"><h3>One Battle After Another</h3></div></div>
+            <div class="movie-card" data-category="ACTION CRIME" onclick="openMovie(this)"><img src="img/Batman.jpg" alt=""><div class="movie-info"><h3>The Batman</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="DRAMA" onclick="openMovie(this)"><img src="img/marty supreme.jpg" alt=""><div class="movie-info"><h3>Marty Supreme</h3></div></div>
+            <div class="movie-card" data-category="CRIME" onclick="openMovie(this)"><img src="img/Donnie Brasco.png" alt=""><div class="movie-info"><h3>Donnie Brasco</h3></div></div>
+            <div class="movie-card" data-category="CRIME DRAMA" onclick="openMovie(this)"><img src="img/In the name of the father.jpg" alt=""><div class="movie-info"><h3>In The Name Of The Father</h3></div></div>
+            <div class="movie-card" data-category="ANIMATION COMEDY" onclick="openMovie(this)"><img src="img/Alice in Wonderland.jpg" alt=""><div class="movie-info"><h3>Alice in Wonderland</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="ACTION COMEDY" onclick="openMovie(this)"><img src="img/Pirates of the Caribbean.jpeg" alt=""><div class="movie-info"><h3>Pirates of the Caribbean</h3></div></div>
+            <div class="movie-card" data-category="ACTION" onclick="openMovie(this)"><img src="img/Dead Man's Chest.jpg" alt=""><div class="movie-info"><h3>Dead Man's Chest</h3></div></div>
+            <div class="movie-card" data-category="ACTION" onclick="openMovie(this)"><img src="img/At World's End.jpg" alt=""><div class="movie-info"><h3>At World's End</h3></div></div>
+            <div class="movie-card" data-category="ACTION" onclick="openMovie(this)"><img src="img/On Stranger Tides.png" alt=""><div class="movie-info"><h3>Pirates of the Caribbean: On Stranger Tides</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="ACTION" onclick="openMovie(this)"><img src="img/Dead Men Tell No Tales.jpg" alt=""><div class="movie-info"><h3>Dead Men Tell No Tales</h3></div></div>
+            <div class="movie-card" data-category="ANIME ACTION" onclick="openMovie(this)"><img src="img/jujusto kaisen.jpg" alt=""><div class="movie-info"><h3>Jujusto Kaisen</h3></div></div>
+            <div class="movie-card" data-category="ACTION THRILLER" onclick="openMovie(this)"><img src="img/Road House.jpg" alt=""><div class="movie-info"><h3>Road House</h3></div></div>
+            <div class="movie-card" data-category="ACTION COMEDY" onclick="openMovie(this)"><img src="img/Bullet Train (2022).jpg" alt=""><div class="movie-info"><h3>Bullet Train</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="COMEDY DRAMA" onclick="openMovie(this)"><img src="img/Once Upon a Time In Hollywood.jpg" alt=""><div class="movie-info"><h3>Once Upon a Time In Hollywood</h3></div></div>
+            <div class="movie-card" data-category="ANIME ANIMATION" onclick="openMovie(this)"><img src="img/Princess Mononoke.jpg" alt=""><div class="movie-info"><h3>Princess Mononoke</h3></div></div>
+            <div class="movie-card" data-category="ANIME ANIMATION" onclick="openMovie(this)"><img src="img/Spirited Away.jpg" alt=""><div class="movie-info"><h3>Spirited Away</h3></div></div>
+            <div class="movie-card" data-category="ANIMATION TV SERIES" onclick="openMovie(this)"><img src="img/Over The Garden Wall .jpg" alt=""><div class="movie-info"><h3>Over The Garden Wall</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="CRIME DRAMA" onclick="openMovie(this)"><img src="img/Scarface.jpg" alt=""><div class="movie-info"><h3>Scarface</h3></div></div>
+            <div class="movie-card" data-category="ANIMATION ACTION" onclick="openMovie(this)"><img src="img/ARCANE.jpg" alt=""><div class="movie-info"><h3>ARCANE</h3></div></div>
+            <div class="movie-card" data-category="ACTION SCI FI" onclick="openMovie(this)"><img src="img/SPIDER-MAN.jpg" alt=""><div class="movie-info"><h3>SPIDER-MAN</h3></div></div>
+            <div class="movie-card" data-category="ANIMATION COMEDY TV SERIES" onclick="openMovie(this)"><img src="img/Regular Show.jpg" alt=""><div class="movie-info"><h3>Regular Show</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="ANIME PSYCHOLOGICAL" onclick="openMovie(this)"><img src="img/DEATH NOTE.jpg" alt=""><div class="movie-info"><h3>DEATH NOTE</h3></div></div>
+            <div class="movie-card" data-category="ANIME ACTION" onclick="openMovie(this)"><img src="img/HUNTER X HUNTER.jpg" alt=""><div class="movie-info"><h3>HUNTER X HUNTER</h3></div></div>
+            <div class="movie-card" data-category="ANIME ACTION" onclick="openMovie(this)"><img src="img/DEMON SLAYER.jpg" alt=""><div class="movie-info"><h3>DEMON SLAYER</h3></div></div>
+            <div class="movie-card" data-category="DRAMA" onclick="openMovie(this)"><img src="img/Demolition (2015)_.jpg" alt=""><div class="movie-info"><h3>Demolition</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="ANIMATION COMEDY TV SERIES" onclick="openMovie(this)"><img src="img/ADENTURE TIME.jpg" alt=""><div class="movie-info"><h3>ADENTURE TIME</h3></div></div>
+            <div class="movie-card" data-category="ANIME ACTION" onclick="openMovie(this)"><img src="img/SOLO LEVELING.jpg" alt=""><div class="movie-info"><h3>SOLO LEVELING</h3></div></div>
+            <div class="movie-card" data-category="ANIME ACTION" onclick="openMovie(this)"><img src="img/Dororo.jpg" alt=""><div class="movie-info"><h3>Dororo</h3></div></div>
+            <div class="movie-card" data-category="ANIME ACTION HORROR" onclick="openMovie(this)"><img src="img/CHAINSAW MAN.jpg" alt=""><div class="movie-info"><h3>CHAINSAW MAN</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="ANIMATION ACTION HORROR" onclick="openMovie(this)"><img src="img/Castlevania.jpg" alt=""><div class="movie-info"><h3>Castlevania</h3></div></div>
+            <div class="movie-card" data-category="ANIME ACTION COMEDY" onclick="openMovie(this)"><img src="img/ONE PIECE.jpg" alt=""><div class="movie-info"><h3>ONE PIECE</h3></div></div>
+            <div class="movie-card" data-category="SCI FI ACTION" onclick="openMovie(this)"><img src="img/BLUDE RUNNER 2049.jpg" alt=""><div class="movie-info"><h3>BLADE RUNNER 2049</h3></div></div>
+            <div class="movie-card" data-category="ANIMATION FAMILY" onclick="openMovie(this)"><img src="img/coco.jpg" alt=""><div class="movie-info"><h3>COCO</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="ANIMATION COMEDY" onclick="openMovie(this)"><img src="img/big hero.jpg" alt=""><div class="movie-info"><h3>BIG HERO</h3></div></div>
+            <div class="movie-card" data-category="ANIMATION COMEDY" onclick="openMovie(this)"><img src="img/hotel transylvania.jpg" alt=""><div class="movie-info"><h3>HOTEL TRANSYLVANIA 1</h3></div></div>
+            <div class="movie-card" data-category="ANIMATION COMEDY" onclick="openMovie(this)"><img src="img/Hotel Transilvania 2 .jpg" alt=""><div class="movie-info"><h3>Hotel Transilvania 2</h3></div></div>
+            <div class="movie-card" data-category="ANIMATION COMEDY" onclick="openMovie(this)"><img src="img/Hotel Transylvania 3 A Monster Vacation.jpg" alt=""><div class="movie-info"><h3>Hotel Transylvania 3</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="ANIMATION COMEDY" onclick="openMovie(this)"><img src="img/Madagascar.jpg" alt=""><div class="movie-info"><h3>Madagascar</h3></div></div>
+            <div class="movie-card" data-category="ACTION SCI FI" onclick="openMovie(this)"><img src="img/rise of the planet of the apes.jpg" alt=""><div class="movie-info"><h3>RISE OF THE PLANET OF THE APES</h3></div></div>
+            <div class="movie-card" data-category="ACTION SCI FI" onclick="openMovie(this)"><img src="img/WAR FOR THE PLANET OF THE APES.jpg" alt=""><div class="movie-info"><h3>WAR FOR THE PLANET OF THE APES</h3></div></div>
+            <div class="movie-card" data-category="ACTION SCI FI" onclick="openMovie(this)"><img src="img/Kingdom of the Planet of the Apes .jpg" alt=""><div class="movie-info"><h3>Kingdom of the Planet of the Apes</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="ACTION COMEDY" onclick="openMovie(this)"><img src="img/Jumanji.jpg" alt=""><div class="movie-info"><h3>Jumanji</h3></div></div>
+            <div class="movie-card" data-category="COMEDY FAMILY" onclick="openMovie(this)"><img src="img/Aladdin.jpg" alt=""><div class="movie-info"><h3>Aladdin</h3></div></div>
+            <div class="movie-card" data-category="ACTION SCI FI" onclick="openMovie(this)"><img src="img/SUICIDE SQUAD.jpg" alt=""><div class="movie-info"><h3>SUICIDE SQUAD</h3></div></div>
+            <div class="movie-card" data-category="CRIME MYSTERY" onclick="openMovie(this)"><img src="img/Enola Holmes.jpg" alt=""><div class="movie-info"><h3>Enola Holmes</h3></div></div>
+        </div><br><br>
+        <div class="gallery-grid">
+            <div class="movie-card" data-category="TV SERIES MYSTERY" onclick="openMovie(this)"><img src="img/WEDNESDAY.jpg" alt=""><div class="movie-info"><h3>WEDNESDAY</h3></div></div>
+            <div class="movie-card" data-category="TV SERIES THRILLER" onclick="openMovie(this)"><img src="img/SQUID GAME.jpg" alt=""><div class="movie-info"><h3>SQUID GAME</h3></div></div>
+            <div class="movie-card" data-category="TV SERIES CRIME" onclick="openMovie(this)"><img src="img/MONEY HEIST.jpg" alt=""><div class="movie-info"><h3>MONEY HEIST</h3></div></div>
+            <div class="movie-card" data-category="TV SERIES ACTION" onclick="openMovie(this)"><img src="img/THE BOYS.jpg" alt=""><div class="movie-info"><h3>THE BOYS</h3></div></div>
+        </div>
+    </div>
+
+    <div id="page-categories" class="page">
+        <h2 class="page-title">Categories</h2>
+        <div class="categories-container">
+            <div class="cat-box" onclick="filterCategory('HORROR')">HORROR</div>
+            <div class="cat-box" onclick="filterCategory('THRILLER')">THRILLER</div>
+            <div class="cat-box" onclick="filterCategory('CRIME')">CRIME</div>
+            <div class="cat-box" onclick="filterCategory('SCI FI')">SCI FI</div>
+            <div class="cat-box" onclick="filterCategory('PSYCHOLOGICAL')">PSYCHOLOGICAL</div>
+            <div class="cat-box" onclick="filterCategory('ACTION')">ACTION</div>
+            <div class="cat-box" onclick="filterCategory('ANIMATION')">ANIMATION</div>
+            <div class="cat-box" onclick="filterCategory('ANIME')">ANIME</div>
+            <div class="cat-box" onclick="filterCategory('TV SERIES')">TV SERIES</div>
+            <div class="cat-box" onclick="filterCategory('COMEDY')">COMEDY</div>
+            <div class="cat-box" onclick="filterCategory('DOCUMENTARY')">DOCUMENTARY</div>
+            <div class="cat-box" onclick="filterCategory('ALL')" style="background: #ff00ff; color: #0b0b1a;">SHOW ALL</div>
+        </div>
+    </div>
+
+    <div id="page-detail" class="page detail-page">
+        <div class="trailer-wrapper">
+            <iframe id="detail-trailer" src="" frameborder="0" allowfullscreen></iframe>
+        </div>
+
+        <div class="detail-container">
+            <img id="detail-poster" src="" alt="Movie Poster" class="detail-poster">
+            
+            <div class="detail-info-box">
+                <h1 id="detail-title" class="detail-h1">Movie Title</h1>
+                <h3 class="detail-label">القصة (Synopsis):</h3>
+                <p id="detail-desc" class="detail-p">Movie description goes here.</p>
+                
+                <h3 class="detail-label">الممثلين (Cast):</h3>
+                <p id="detail-cast" class="detail-p" style="color: #00ffff;">Actor 1, Actor 2, Actor 3</p>
+            </div>
+        </div>
+
+        <div class="comments-section">
+            <h3 class="detail-label">أضف تعليقك:</h3>
+            <textarea id="comment-input" class="comment-area" placeholder="اكتب رأيك بالفيلم هنا..."></textarea>
+            <button class="request-btn" onclick="addComment()">نشر التعليق</button>
+            <div id="comments-list" class="comments-list">
+                </div>
+        </div>
+    </div>
+
+    <div id="page-request" class="page">
+        <div class="request-container">
+            <h2 class="page-title">Request a Film</h2>
+            <p class="request-text">وصف توضيحي: اذا لم تجد الفلم الخاص بك بالموقع الخاص بنا الرجاء كتابه اسم الفلم -ملسلسل- انمي - كارتون او اي شيء وراح اضيفه بالموقع.</p>
+            <input type="text" class="request-input" placeholder="اكتب اسم الفيلم هنا...">
+            <button class="request-btn">إرسال الطلب</button>
+        </div>
+    </div>
+
+    <div id="page-about" class="page">
+        <div class="about-container">
+            <h2 class="page-title">About Us</h2>
+            <p class="about-text">Welcome to Cinematic Masterpieces. Follow us on our social media platforms for the latest updates.</p>
+            <div class="social-links">
+                <a href="#" class="social-btn">Instagram</a>
+                <a href="#" class="social-btn">Twitter</a>
+                <a href="#" class="social-btn">Discord</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // داتابيس بسيطة تخزن معلومات الأفلام (الإعلان والممثلين). 
+        // الموقع راح يبحث هنا حسب اسم الفيلم اللي تضغط عليه.
+        const moviesDatabase = {
+            "Inception": {
+                desc: "لص محترف يسرق الأسرار من خلال استخدام تكنولوجيا مشاركة الأحلام، يُعطى مهمة عكسية لزرع فكرة في عقل رئيس تنفيذي.",
+                cast: "Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page",
+                trailer: "https://www.youtube.com/embed/YoHD9XEInc0"
+            },
+            "1917": {
+                desc: "خلال الحرب العالمية الأولى، يُكلف جنديان بريطانيان بمهمة مستحيلة لإيصال رسالة قد تنقذ 1600 رجل من فخ مميت.",
+                cast: "George MacKay, Dean-Charles Chapman, Mark Strong",
+                trailer: "https://www.youtube.com/embed/YqNYrYUiMfg"
+            },
+            "Fight Club": {
+                desc: "موظف مكتبي مصاب بالأرق وصانع صابون غامض يشكلان نادياً سرياً للقتال يتطور إلى شيء أكبر بكثير.",
+                cast: "Brad Pitt, Edward Norton, Meat Loaf",
+                trailer: "https://www.youtube.com/embed/qtRKdVHc-cE"
+            },
+            // يمكنك إضافة باقي الأفلام هنا بنفس الطريقة. إذا الفيلم ماموجود هنا، الكود راح يخلي معلومات افتراضية.
+        };
+
+        // -------------------------------
+        // Helpers + App state (filters)
+        // -------------------------------
+        const movieCards = Array.from(document.querySelectorAll('.movie-card'));
+        const homePageEl = document.getElementById('page-home');
+        const searchInputEl = document.getElementById('searchInput');
+        const detailTrailerIframe = document.getElementById('detail-trailer');
+
+        let currentSearchTerm = '';
+        let currentCategory = 'ALL';
+
+        function normalizeText(str) {
+            return (str ?? '').toString().toLowerCase().trim().replace(/\s+/g, ' ');
+        }
+
+        function normalizeCategory(str) {
+            return (str ?? '').toString().toUpperCase().trim().replace(/\s+/g, ' ');
+        }
+
+        function applyFilters() {
+            const searchTerm = normalizeText(currentSearchTerm);
+            const category = normalizeCategory(currentCategory);
+
+            movieCards.forEach(card => {
+                const titleEl = card.querySelector('h3');
+                const titleText = titleEl ? titleEl.textContent : '';
+
+                const cardCategoryRaw = card.getAttribute('data-category') || '';
+                const cardCategory = normalizeCategory(cardCategoryRaw);
+
+                const matchesCategory = category === 'ALL' ? true : cardCategory.includes(category);
+                const matchesSearch = searchTerm === '' ? true : normalizeText(titleText).includes(searchTerm);
+
+                card.style.display = (matchesCategory && matchesSearch) ? 'block' : 'none';
+            });
+        }
+
+        // 1) دالة التنقل بين الصفحات
+        function goPage(pageId, navLinkEl) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            const nextPage = document.getElementById('page-' + pageId);
+            if (nextPage) nextPage.classList.add('active');
+
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            const targetNavLink = (navLinkEl && navLinkEl.classList.contains('nav-link'))
+                ? navLinkEl
+                : document.querySelector(`.nav-link[data-page="${pageId}"]`);
+            if (targetNavLink) targetNavLink.classList.add('active');
+
+            window.scrollTo(0, 0);
+
+            // إيقاف تشغيل الفيديو إذا طلعنا من صفحة التفاصيل
+            if (pageId !== 'detail' && detailTrailerIframe) {
+                detailTrailerIframe.src = "";
+            }
+
+            // إعادة تطبيق الفلاتر عند العودة للرئيسية
+            if (pageId === 'home') {
+                applyFilters();
+            }
+        }
+
+        // 2) دالة البحث التلقائي (فلاتر + تحديث فوري)
+        function searchMovies() {
+            currentSearchTerm = (searchInputEl?.value ?? '');
+
+            if (!homePageEl.classList.contains('active')) {
+                goPage('home');
+            }
+            applyFilters();
+        }
+
+        // 3) دالة فلترة التصنيفات
+        function filterCategory(category) {
+            currentCategory = category;
+
+            if (!homePageEl.classList.contains('active')) {
+                goPage('home');
+            }
+            applyFilters();
+        }
+
+        // 4) دالة فتح صفحة تفاصيل الفيلم
+        function openMovie(element) {
+            if (!element) return;
+
+            // سحب المعلومات من الكارت المضغوط
+            const titleEl = element.querySelector('h3');
+            const title = titleEl ? titleEl.innerText.trim() : 'Unknown';
+
+            const imgEl = element.querySelector('img');
+            const imgSrc = imgEl ? (imgEl.getAttribute('src') || imgEl.src) : '';
+
+            const shortDescEl = element.querySelector('p');
+            const shortDesc = shortDescEl ? shortDescEl.innerText.trim() : 'لا يوجد وصف قصير.';
+
+            // جلب الإعلان والممثلين من الداتابيس (أو وضع افتراضي إذا غير متوفر)
+            const data = moviesDatabase[title] || {
+                desc: shortDesc + " (الوصف التفصيلي سيتم إضافته قريباً)",
+                cast: "طاقم العمل غير متوفر حالياً",
+                trailer: "https://www.youtube.com/embed/dQw4w9WgXcQ" // فيديو افتراضي
+            };
+
+            // وضع المعلومات في صفحة التفاصيل
+            document.getElementById('detail-title').innerText = title;
+            document.getElementById('detail-poster').src = imgSrc;
+            document.getElementById('detail-desc').innerText = data.desc;
+            document.getElementById('detail-cast').innerText = data.cast;
+            document.getElementById('detail-trailer').src = data.trailer;
+
+            // تصفير التعليقات عند فتح فيلم جديد
+            const commentsListEl = document.getElementById('comments-list');
+            const commentInputEl = document.getElementById('comment-input');
+            if (commentsListEl) commentsListEl.innerHTML = "";
+            if (commentInputEl) commentInputEl.value = "";
+
+            // الانتقال لصفحة التفاصيل
+            goPage('detail');
+        }
+
+        // 5) دالة إضافة تعليق
+        function addComment() {
+            const commentInputEl = document.getElementById('comment-input');
+            const input = commentInputEl ? commentInputEl.value : '';
+            if (input.trim() === "") return; // منع التعليق الفارغ
+
+            const commentsListEl = document.getElementById('comments-list');
+            if (!commentsListEl) return;
+
+            const commentDiv = document.createElement('div');
+            commentDiv.style.background = "#16162b";
+            commentDiv.style.padding = "15px";
+            commentDiv.style.marginTop = "10px";
+            commentDiv.style.borderLeft = "4px solid #ff00ff";
+            commentDiv.style.color = "#fff";
+            commentDiv.innerText = input;
+
+            document.getElementById('comments-list').prepend(commentDiv);
+            commentInputEl.value = ""; // مسح المربع بعد الإرسال
+        }
+    </script>
+</body>
+</html>
